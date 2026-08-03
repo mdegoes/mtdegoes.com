@@ -28,5 +28,20 @@ const { title, description = 'Personal portfolio of Matthew De Goes' } = Astro.p
 	</head>
 	<body>
 		<slot />
+		<div class="side-gutter-texture pointer-events-none fixed inset-y-0 right-0 z-50"></div>
 	</body>
 </html>
+
+<style>
+	.side-gutter-texture {
+		width: max(0px, calc(100vw - 3rem - var(--container-content)));
+		background-color: rgba(24, 24, 24, 0.5);
+		background-image: repeating-linear-gradient(
+			45deg,
+			transparent 0,
+			transparent 8px,
+			rgba(212, 175, 55, 0.25) 8px,
+			rgba(212, 175, 55, 0.25) 10px
+		);
+	}
+</style>
