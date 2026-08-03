@@ -1,15 +1,28 @@
 ---
 import PageShell from '../components/templates/PageShell.astro';
+import Hero from '../components/organisms/Hero.astro';
+import MetricsBar from '../components/organisms/MetricsBar.astro';
+import Statement from '../components/organisms/Statement.astro';
+import AboutSection from '../components/organisms/AboutSection.astro';
+import CaseStudiesSection from '../components/organisms/CaseStudiesSection.astro';
+import TestimonialsSection from '../components/organisms/TestimonialsSection.astro';
+import ContactSection from '../components/organisms/ContactSection.astro';
 ---
 
-<PageShell title="Matthew De Goes, Senior Director of Design">
-	<div class="mx-auto max-w-3xl px-6 py-24 text-center">
-		<h1 class="font-heading text-4xl">Content migration coming next</h1>
-		<p class="font-body text-muted mt-4">
-			This page is a placeholder while the design system is being built. See <a
-				href="/style-guide"
-				class="text-accent underline">/style-guide</a
-			> for the components built so far.
-		</p>
-	</div>
+<PageShell
+	title="Matthew De Goes, Senior Director of Design"
+	description="Personal online website of Matthew De Goes with portfolio"
+>
+	<Hero />
+	<MetricsBar />
+	<Statement heading="AI & Product Teams">
+		I view AI as a transformational operational technology. While the long-term impact across
+		disciplines is still unfolding, I believe it's the responsibility of leadership to actively
+		identify where emerging technologies can improve delivery quality, operational efficiency,
+		collaboration, and customer outcomes across the organization.
+	</Statement>
+	<AboutSection />
+	<CaseStudiesSection />
+	<TestimonialsSection />
+	<ContactSection />
 </PageShell>

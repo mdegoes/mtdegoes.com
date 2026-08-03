@@ -1,0 +1,26 @@
+---
+import TestimonialCard from '../molecules/TestimonialCard.astro';
+
+const quotes = [
+	'Matthew is that rare leader who combines deep technical expertise with genuine empathy for both users and team members.',
+	"What sets Matthew apart is his unwavering commitment to elevating those around him. He's built a collaborative culture through innovative design rituals and mentorship programs, while personally maintaining our complex design system.",
+	'He (Matthew) quickly became the mental model that I will use to measure all future co-workers against.',
+	'He has the work ethic of someone who deeply cares about his team, his company and his craft.',
+	"Not only is he versatile, with his experience and pragmatism, there is no challenge he can't tackle.",
+];
+---
+
+<section class="px-6 py-20 md:px-12">
+	<div class="mx-auto max-w-4xl">
+		<h2 class="font-heading text-center text-3xl md:text-4xl">What Other's Say About Me</h2>
+		<div class="mt-12 grid gap-8 sm:grid-cols-2">
+			{quotes.map((quote) => <TestimonialCard>{quote}</TestimonialCard>)}
+		</div>
+		<div class="mt-10 text-center">
+			<a
+				href="https://www.linkedin.com/in/mtdegoes"
+				class="font-body text-accent underline">Read more on LinkedIn</a
+			>
+		</div>
+	</div>
+</section>

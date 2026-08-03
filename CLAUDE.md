@@ -17,8 +17,8 @@ All design tokens live in `src/styles/`:
 
 Components follow **atomic design** under `src/components/`:
 - `atoms/` — Logo, NavLink, IconLink, Button, Swatch
-- `molecules/` — NavLinkList, SocialLinks, FontThemeToggle
-- `organisms/` — TopNav, SiteFooter
+- `molecules/` — NavLinkList, SocialLinks, FontThemeToggle, MetricStat, LeadershipAreaItem, CaseStudyStat, TestimonialCard
+- `organisms/` — TopNav, SiteFooter, Hero, MetricsBar, Statement, AboutSection, CaseStudyCard, CaseStudiesSection, TestimonialsSection, ContactSection
 - `templates/` — BaseLayout (head shell + font-theme FOUC-prevention script), PageShell (BaseLayout + TopNav + slot + SiteFooter)
 
 Pages should compose `PageShell`, not `BaseLayout` directly (the exception is `style-guide.astro`, which uses bare `BaseLayout` so components render without a duplicate nav).
@@ -47,4 +47,4 @@ Toggle logic is in `src/scripts/font-theme.ts`. The choice persists via `localSt
 
 ## Status / next steps
 
-Design system, atomic components, nav/footer, and the style guide are in place. **Content migration is next**: replicate the current site's actual copy and sections (Hero, About, "Selected Leadership Areas", 3 case studies, testimonials, Contact, and the "Chat with Matthew" widget) into real pages built from this component system. `src/pages/index.astro` is currently just a placeholder.
+Content has been migrated from the original live site into `index.astro`: Hero, metrics bar, "AI & Product Teams" statement, About/leadership areas, 3 Peek Travel case studies, testimonials, and Contact. The "Chat with Matthew" AI chat widget section was intentionally **not** migrated (per explicit request) and has no equivalent yet — revisit if that functionality is wanted later.

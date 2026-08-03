@@ -1,0 +1,22 @@
+---
+interface Props {
+	title: string;
+	takeaway: string;
+}
+
+const { title, takeaway } = Astro.props;
+---
+
+<article class="border-surface-300 flex flex-col gap-6 rounded-lg border p-8">
+	<h3 class="font-heading text-2xl">{title}</h3>
+	<div>
+		<p class="font-heading text-lg italic">Takeaway</p>
+		<p class="font-body text-muted mt-2">{takeaway}</p>
+	</div>
+	<div class="font-body space-y-4">
+		<slot name="body" />
+	</div>
+	<div class="grid gap-4 sm:grid-cols-2">
+		<slot name="stats" />
+	</div>
+</article>

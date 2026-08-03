@@ -1,0 +1,115 @@
+---
+import CaseStudyCard from './CaseStudyCard.astro';
+import CaseStudyStat from '../molecules/CaseStudyStat.astro';
+---
+
+<section id="work" class="bg-surface-100 px-6 py-20 md:px-12">
+	<div class="mx-auto max-w-6xl">
+		<h2 class="font-heading text-3xl md:text-4xl">A Few Case Studies</h2>
+		<p class="font-body text-muted mt-4 text-lg">
+			Here are a few of the more impactful projects I've led.
+		</p>
+
+		<div class="mt-12 grid gap-8 lg:grid-cols-3">
+			<CaseStudyCard
+				title="Turning AI Opportunities into Shipped Product Value"
+				takeaway="I led the effort to bring emerging AI capabilities into the Peek platform in a way that felt meaningful, product-native, and valuable to customers, as reflected in strong adoption and real operational impact."
+			>
+				<Fragment slot="body">
+					<p>
+						As AI began emerging as a meaningful technology shift, Peek launched a company-wide
+						initiative to identify where automation and AI could create real business value.
+						Rather than treating AI as a novelty, we focused the work on practical opportunities
+						that could save operators time, reduce manual effort, and improve decision-making
+						across the platform.
+					</p>
+					<p>
+						I helped lead the effort from research through product definition, working closely
+						with the CEO, CPO, and other cross-functional leaders to define the opportunity
+						space, conduct onsite observation and interviews, shape the product vision,
+						prioritize the first capabilities, and validate the initial launch. That work led to
+						a new AI Copilot offering inside the platform, designed to feel native to the product
+						rather than bolted on. The strongest early use cases were summarized review insights,
+						which helped operators identify themes across thousands of customer reviews, and
+						daily operational summaries, which helped managers prepare for complex or unusual
+						day-of-tour needs.
+					</p>
+				</Fragment>
+				<Fragment slot="stats">
+					<CaseStudyStat headline="70%+ adoption among enterprise clients">
+						The strongest usage came from large, multi-location operators where review volume and
+						operational complexity were highest.
+					</CaseStudyStat>
+					<CaseStudyStat headline="Higher stickiness where AI solved scale problems">
+						The feature was most valuable for top-tier clients, where summarizing large volumes of
+						feedback and surfacing operational outliers saved meaningful time and supported better
+						decisions.
+					</CaseStudyStat>
+				</Fragment>
+			</CaseStudyCard>
+
+			<CaseStudyCard
+				title="Modernizing Platforms and Systems for Scalable Growth"
+				takeaway="I helped modernize a legacy platform by creating a scalable design system that improved consistency, reduced defects, and gave Design and Engineering a faster, more durable foundation for building."
+			>
+				<Fragment slot="body">
+					<p>
+						When I joined Peek, the platform was operating on a legacy foundation that needed
+						modernization. As the company continued to scale, the lack of a unified design and
+						engineering system made it harder to build consistently, move quickly, and maintain
+						quality across the product.
+					</p>
+					<p>
+						I partnered closely with Product Design and Engineering to define and build a scalable
+						design system that could serve as the foundation for the platform moving forward. We
+						shipped a shared system of components and patterns that new features and pages would
+						be built on, creating a more consistent product experience while also improving how
+						teams designed and developed together.
+					</p>
+				</Fragment>
+				<Fragment slot="stats">
+					<CaseStudyStat headline="30% faster design and development overall">
+						Even while some work still had to be done in legacy areas of the platform, the shared
+						system materially improved delivery speed across both design and engineering.
+					</CaseStudyStat>
+					<CaseStudyStat headline="Up to 40% faster on new system-based work">
+						For features built fully on the new design system and components, teams moved even
+						faster with fewer bugs and less rework.
+					</CaseStudyStat>
+				</Fragment>
+			</CaseStudyCard>
+
+			<CaseStudyCard
+				title="Accelerating Product Delivery and Quality at Scale"
+				takeaway="I lead the way to redefine how Peek shipped product by introducing the systems, collaboration model, and quality controls needed to improve speed, execution, and cross-functional alignment."
+			>
+				<Fragment slot="body">
+					<p>
+						As Peek Travel rapidly scaled across Product, Engineering, QA, IT, and Design, the
+						organization had begun to feel the strain. Teams lacked a consistent development
+						process, ownership was uneven, and features sometimes shipped without the right level
+						of review, creating misalignment, rework, bugs, and missed expectations.
+					</p>
+					<p>
+						I led the creation of a company-wide Product Development Process in partnership with
+						directors and individual contributors across the organization. The framework
+						established four stages, from research and problem identification through design and
+						validation, development and QA, and finally shipping and feedback. We introduced clear
+						review gates before development and before release, supported by a weekly UX review
+						that brought design and engineering together earlier to identify blockers and improve
+						quality before launch.
+					</p>
+				</Fragment>
+				<Fragment slot="stats">
+					<CaseStudyStat headline="33% increase in design and delivery speed">
+						Enabled by better up-front discovery, clearer scoping, and earlier identification of
+						unknowns.
+					</CaseStudyStat>
+					<CaseStudyStat headline="50% reduction in defect escape and rework">
+						Driven by stronger review gates and earlier UX validation before release.
+					</CaseStudyStat>
+				</Fragment>
+			</CaseStudyCard>
+		</div>
+	</div>
+</section>
