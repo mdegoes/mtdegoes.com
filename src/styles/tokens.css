@@ -9,6 +9,9 @@
 	--color-surface-200: #f2f2f2;
 	--color-surface-300: #f1f1f1;
 
+	/* Shared content column width — every section container uses this so their left edges line up. */
+	--container-content: 1040px;
+
 	/*
 	 * Deliberately NOT using `@theme inline` — inline mode resolves the
 	 * referenced value at build time, which would break runtime font

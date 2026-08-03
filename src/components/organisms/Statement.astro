@@ -7,7 +7,7 @@ const { heading } = Astro.props;
 ---
 
 <section class="bg-ink px-6 py-20 md:px-12">
-	<div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_2fr] md:items-center md:gap-16">
+	<div class="max-w-content grid gap-6 md:grid-cols-[1fr_2fr] md:items-center md:gap-16">
 		<h2 class="font-heading text-paper text-3xl md:text-4xl">{heading}</h2>
 		<p class="font-body text-paper/80 text-lg">
 			<slot />
