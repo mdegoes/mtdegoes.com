@@ -1,15 +1,50 @@
 # mtdegoes.com
 
-Rebuild of Matthew de Goes' personal portfolio website, replacing the current live site.
+Rebuild of Matthew de Goes' personal portfolio website, replacing the previous Figma Sites-built version.
 
-## Status
+## Stack
 
-Greenfield — tech stack, structure, and design direction have not been decided yet.
+- **Astro** (static output) — deployed to GitHub Pages on the custom domain `mtdegoes.com`.
+- **Tailwind CSS v4** via the `@tailwindcss/vite` plugin — CSS-first config, no `tailwind.config.js`.
+- **Fontsource** for self-hosted webfonts (`@fontsource/figtree`, `@fontsource/dm-serif-text`, `@fontsource/comic-neue`).
 
-## Notes for future sessions
+## Design system
 
-Once the stack is chosen, update this file with:
-- Framework/tooling and why it was chosen
-- Project structure and where content/assets live
-- Build, dev, and deploy commands
-- Any conventions specific to this site
+All design tokens live in `src/styles/`:
+- `tokens.css` — Tailwind `@theme` block: color palette (`--color-ink`, `--color-paper`, `--color-muted`, `--color-onyx`, `--color-accent`, `--color-surface-100/200/300`) and font tokens (`--font-heading`, `--font-body`).
+- `fonts.css` — Fontsource imports plus the font-theme indirection variables (`--font-heading-current`, `--font-body-current`) that make fonts swappable at runtime. The `@theme` tokens forward to these via `var()` rather than `@theme inline`, since `@theme inline` resolves at build time and would break runtime swapping.
+- `global.css` — imports Tailwind + the above, plus base `body` styles.
+
+Components follow **atomic design** under `src/components/`:
+- `atoms/` — Logo, NavLink, IconLink, Button, Swatch
+- `molecules/` — NavLinkList, SocialLinks, FontThemeToggle
+- `organisms/` — TopNav, SiteFooter
+- `templates/` — BaseLayout (head shell + font-theme FOUC-prevention script), PageShell (BaseLayout + TopNav + slot + SiteFooter)
+
+Pages should compose `PageShell`, not `BaseLayout` directly (the exception is `style-guide.astro`, which uses bare `BaseLayout` so components render without a duplicate nav).
+
+### Font-theme toggle
+
+A button in `TopNav` (via the `FontThemeToggle` molecule) swaps the whole site between two font themes:
+- **editorial** (default) — DM Serif Text headings, Figtree body. Matches the original site's brand.
+- **comic** — Comic Neue throughout, set via `[data-font-theme="comic"]` on `<html>`.
+
+Toggle logic is in `src/scripts/font-theme.ts`. The choice persists via `localStorage` (`font-theme` key), and an inline blocking script at the top of `BaseLayout`'s `<head>` applies the stored theme before first paint to avoid a flash of the wrong font.
+
+### Style guide
+
+`src/pages/style-guide.astro` renders the color palette, both font themes side by side, buttons, and the TopNav/SiteFooter organisms for visual review — no Storybook or separate tooling.
+
+## Commands
+
+- `npm run dev` — local dev server
+- `npm run build` — static build to `dist/`
+- `npm run preview` — preview the production build locally
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main` (via `withastro/action` + `actions/deploy-pages`). `public/CNAME` holds the custom domain (`mtdegoes.com`); GitHub repo Settings → Pages should have source set to "GitHub Actions" with the custom domain configured.
+
+## Status / next steps
+
+Design system, atomic components, nav/footer, and the style guide are in place. **Content migration is next**: replicate the current site's actual copy and sections (Hero, About, "Selected Leadership Areas", 3 case studies, testimonials, Contact, and the "Chat with Matthew" widget) into real pages built from this component system. `src/pages/index.astro` is currently just a placeholder.

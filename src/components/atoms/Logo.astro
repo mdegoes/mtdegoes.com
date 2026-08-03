@@ -1,0 +1,11 @@
+---
+interface Props {
+	href?: string;
+}
+
+const { href = '/' } = Astro.props;
+---
+
+<a href={href} class="font-heading text-lg text-ink no-underline hover:text-accent">
+	Matthew De Goes
+</a>

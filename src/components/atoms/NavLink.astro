@@ -1,0 +1,16 @@
+---
+interface Props {
+	href: string;
+	current?: boolean;
+}
+
+const { href, current = false } = Astro.props;
+---
+
+<a
+	href={href}
+	aria-current={current ? 'page' : undefined}
+	class="font-body text-base text-ink no-underline hover:text-accent aria-[current=page]:text-accent"
+>
+	<slot />
+</a>

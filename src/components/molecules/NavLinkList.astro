@@ -1,0 +1,26 @@
+---
+import NavLink from '../atoms/NavLink.astro';
+
+interface NavItem {
+	href: string;
+	label: string;
+	current?: boolean;
+}
+
+interface Props {
+	items: NavItem[];
+	class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<nav class={`flex items-center gap-6 ${className}`}>
+	{
+		items.map((item) => (
+			<NavLink href={item.href} current={item.current}>
+				{item.label}
+			</NavLink>
+		))
+	}
+</nav>

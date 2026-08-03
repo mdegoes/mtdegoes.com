@@ -1,0 +1,13 @@
+---
+interface Props {
+	name: string;
+	class: string;
+}
+
+const { name, class: bgClass } = Astro.props;
+---
+
+<div class="flex flex-col items-start gap-2">
+	<div class={`h-16 w-16 rounded-lg border border-surface-300 ${bgClass}`}></div>
+	<span class="font-body text-sm text-muted">{name}</span>
+</div>

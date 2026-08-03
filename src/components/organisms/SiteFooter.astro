@@ -1,0 +1,12 @@
+---
+import SocialLinks from '../molecules/SocialLinks.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer
+	class="flex flex-col items-center justify-between gap-4 border-t border-surface-300 px-6 py-8 sm:flex-row md:px-12"
+>
+	<p class="font-body text-sm text-muted">&copy; {year} Matthew De Goes</p>
+	<SocialLinks />
+</footer>

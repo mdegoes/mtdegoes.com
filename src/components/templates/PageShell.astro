@@ -1,0 +1,22 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TopNav from '../organisms/TopNav.astro';
+import SiteFooter from '../organisms/SiteFooter.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<div class="flex min-h-screen flex-col">
+		<TopNav />
+		<main class="flex-1">
+			<slot />
+		</main>
+		<SiteFooter />
+	</div>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import IconLink from '../atoms/IconLink.astro';
+
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`flex items-center gap-4 ${className}`}>
+	<IconLink href="mailto:mtdegoes@gmail.com" label="Email Matthew">
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.75"
+			class="h-5 w-5"
+			aria-hidden="true"
+		>
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M3 6.75A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 17.25V6.75Z"
+			></path>
+			<path stroke-linecap="round" stroke-linejoin="round" d="m3.5 7 8.5 6 8.5-6"></path>
+		</svg>
+	</IconLink>
+	<IconLink href="https://www.linkedin.com/in/mtdegoes" label="Matthew's LinkedIn profile">
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			fill="currentColor"
+			class="h-5 w-5"
+			aria-hidden="true"
+		>
+			<path
+				d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"
+			></path>
+		</svg>
+	</IconLink>
+</div>

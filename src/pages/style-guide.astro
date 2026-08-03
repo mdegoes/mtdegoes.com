@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../components/templates/BaseLayout.astro';
+import Swatch from '../components/atoms/Swatch.astro';
+import Button from '../components/atoms/Button.astro';
+import TopNav from '../components/organisms/TopNav.astro';
+import SiteFooter from '../components/organisms/SiteFooter.astro';
+---
+
+<BaseLayout title="Style Guide — Matthew De Goes">
+	<main class="mx-auto max-w-5xl space-y-16 px-6 py-12">
+		<h1 class="font-heading text-4xl">Style Guide</h1>
+
+		<section>
+			<h2 class="font-heading mb-4 text-2xl">Color palette</h2>
+			<div class="flex flex-wrap gap-6">
+				<Swatch name="ink #181818" class="bg-ink" />
+				<Swatch name="paper #ffffff" class="bg-paper" />
+				<Swatch name="muted #5f5f5f" class="bg-muted" />
+				<Swatch name="onyx #000000" class="bg-onyx" />
+				<Swatch name="accent #ff4e68" class="bg-accent" />
+				<Swatch name="surface-100" class="bg-surface-100" />
+				<Swatch name="surface-200" class="bg-surface-200" />
+				<Swatch name="surface-300" class="bg-surface-300" />
+			</div>
+		</section>
+
+		<section>
+			<h2 class="font-heading mb-4 text-2xl">Font themes (side by side)</h2>
+			<p class="font-body text-muted mb-4 text-sm">
+				The live toggle in the top nav swaps these site-wide; here they're pinned side by side for
+				comparison.
+			</p>
+			<div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+				<div class="border-surface-300 rounded-lg border p-6">
+					<p class="font-body text-muted mb-2 text-sm">editorial (default)</p>
+					<p class="font-heading text-3xl">Turning AI Opportunities into Product Value</p>
+					<p class="font-body mt-2">
+						Body text in the default theme — DM Serif Text headings, Figtree body.
+					</p>
+				</div>
+				<div data-font-theme="comic" class="border-surface-300 rounded-lg border p-6">
+					<p class="font-body text-muted mb-2 text-sm">comic</p>
+					<p class="font-heading text-3xl">Turning AI Opportunities into Product Value</p>
+					<p class="font-body mt-2">Body text in the comic theme — Comic Neue throughout.</p>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="font-heading mb-4 text-2xl">Buttons</h2>
+			<div class="flex flex-wrap gap-4">
+				<Button variant="primary">Primary</Button>
+				<Button variant="secondary">Secondary</Button>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="font-heading mb-4 text-2xl">Organisms</h2>
+			<p class="font-body text-muted mb-2 text-sm">TopNav</p>
+			<div class="border-surface-300 rounded-lg border">
+				<TopNav />
+			</div>
+			<p class="font-body text-muted mt-6 mb-2 text-sm">SiteFooter</p>
+			<div class="border-surface-300 rounded-lg border">
+				<SiteFooter />
+			</div>
+		</section>
+	</main>
+</BaseLayout>

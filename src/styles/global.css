@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+body {
+	background-color: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-body);
+}

@@ -1,0 +1,23 @@
+/* Self-hosted webfonts via Fontsource — only the weights/styles actually used. */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/dm-serif-text/400.css';
+@import '@fontsource/dm-serif-text/400-italic.css';
+@import '@fontsource/comic-neue/400.css';
+@import '@fontsource/comic-neue/700.css';
+
+/*
+ * Font-theme indirection variables. These are plain (non-@theme) custom
+ * properties so they can be reassigned at runtime via the [data-font-theme]
+ * attribute — Tailwind's @theme tokens are build-time-only and can't do this
+ * directly, so tokens.css points --font-heading/--font-body at these instead.
+ */
+:root {
+	--font-heading-current: 'DM Serif Text', ui-serif, Georgia, serif;
+	--font-body-current: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-font-theme='comic'] {
+	--font-heading-current: 'Comic Neue', 'Comic Sans MS', cursive;
+	--font-body-current: 'Comic Neue', 'Comic Sans MS', cursive;
+}
