@@ -35,6 +35,10 @@ Toggle logic is in `src/scripts/font-theme.ts`. The choice persists via `localSt
 
 `src/pages/style-guide.astro` renders the color palette, both font themes side by side, buttons, and the TopNav/SiteFooter organisms for visual review — no Storybook or separate tooling.
 
+## Verification
+
+The user handles all verification themselves — interactive behavior and visual/style checks alike (running the dev server, clicking through the site, checking it in-browser). Don't build test harnesses, headless-browser simulations, or jsdom rigs, and don't chase Chrome-extension connectivity to get a visual check — `npm run build` and `astro check` passing is sufficient before handing off.
+
 ## Commands
 
 - `npm run dev` — local dev server
