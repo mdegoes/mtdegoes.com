@@ -4,6 +4,11 @@ function easeOutQuad(t: number): number {
 	return t * (2 - t);
 }
 
+function getHeaderOffset(): number {
+	const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-height');
+	return parseFloat(raw) || 0;
+}
+
 function animateScrollTo(targetY: number) {
 	const startY = window.scrollY;
 	const distance = targetY - startY;
@@ -33,7 +38,7 @@ document.addEventListener('click', (event) => {
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		target.scrollIntoView();
 	} else {
-		const targetY = target.getBoundingClientRect().top + window.scrollY;
+		const targetY = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
 		animateScrollTo(targetY);
 	}
 

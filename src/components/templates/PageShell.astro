@@ -14,7 +14,7 @@ const { title, description } = Astro.props;
 <BaseLayout title={title} description={description}>
 	<div class="flex min-h-screen flex-col">
 		<TopNav />
-		<main class="flex-1">
+		<main class="flex-1 pt-[var(--header-height)]">
 			<slot />
 		</main>
 		<SiteFooter />

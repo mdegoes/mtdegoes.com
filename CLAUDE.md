@@ -23,19 +23,27 @@ Components follow **atomic design** under `src/components/`:
 
 Pages should compose `PageShell`, not `BaseLayout` directly (the exception is `style-guide.astro`, which uses bare `BaseLayout` so components render without a duplicate nav).
 
+### Fixed header
+
+`TopNav`'s `<header>` is `fixed inset-x-0 top-0`. The actual rendered header height is measured by `src/scripts/header-offset.ts` (via `ResizeObserver`) and written to the `--header-height` CSS custom property (fallback `4.5rem` defined in `global.css`), which is then used to: offset `<main>` in `PageShell` (`pt-[var(--header-height)]`), set `scroll-padding-top` on `html`, and offset the target position in `smooth-scroll.ts` — keep all three in sync if the header's structure changes materially.
+
 ### Font-theme toggle
 
 A segmented control in `TopNav` (via the `FontThemeToggle` molecule) swaps the whole site between two font themes, labeled "For Business" and "For Fun":
-- **editorial** / "For Business" (default) — DM Serif Text headings, Figtree body. Matches the original site's brand.
-- **comic** / "For Fun" — Comic Neue throughout, set via `[data-font-theme="comic"]` on `<html>`.
+- **editorial** / "For Business" (briefcase icon, default) — DM Serif Text headings, Figtree body. Matches the original site's brand.
+- **comic** / "For Fun" (coffee cup icon) — Comic Neue throughout, set via `[data-font-theme="comic"]` on `<html>`.
 
 Each option is its own button (`data-font-theme-option="editorial"|"comic"`) rather than a blind flip-toggle, so clicking sets that theme directly; `aria-pressed` reflects the active option and is kept in sync with the actual theme (including on load, in case it was restored from `localStorage`).
 
 Toggle logic is in `src/scripts/font-theme.ts`. The choice persists via `localStorage` (`font-theme` key), and an inline blocking script at the top of `BaseLayout`'s `<head>` applies the stored theme before first paint to avoid a flash of the wrong font.
 
+### Smooth scroll
+
+`src/scripts/smooth-scroll.ts` (loaded globally in `BaseLayout`) intercepts clicks on same-page anchor links (the nav's `#about`/`#work`/`#contact`), animating `scrollY` over 350ms with an ease-out curve instead of jumping instantly, offset by `--header-height` so the target lands below the fixed header. Falls back to an instant `scrollIntoView()` for `prefers-reduced-motion`.
+
 ### Style guide
 
-`src/pages/style-guide.astro` renders the color palette, both font themes side by side, buttons, and the TopNav/SiteFooter organisms for visual review — no Storybook or separate tooling.
+`src/pages/style-guide.astro` renders the color palette, both font themes side by side, buttons, `FontThemeToggle`, and the TopNav/SiteFooter organisms for visual review — no Storybook or separate tooling. Always import the real component from `src/components/` here rather than duplicating markup, so the style guide reflects what's actually used on the site.
 
 ## Verification
 

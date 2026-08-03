@@ -2,6 +2,7 @@
 import BaseLayout from '../components/templates/BaseLayout.astro';
 import Swatch from '../components/atoms/Swatch.astro';
 import Button from '../components/atoms/Button.astro';
+import FontThemeToggle from '../components/molecules/FontThemeToggle.astro';
 import TopNav from '../components/organisms/TopNav.astro';
 import SiteFooter from '../components/organisms/SiteFooter.astro';
 ---
@@ -52,6 +53,12 @@ import SiteFooter from '../components/organisms/SiteFooter.astro';
 				<Button variant="primary">Primary</Button>
 				<Button variant="secondary">Secondary</Button>
 			</div>
+		</section>
+
+		<section>
+			<h2 class="font-heading mb-4 text-2xl">Molecules</h2>
+			<p class="font-body text-muted mb-2 text-sm">FontThemeToggle</p>
+			<FontThemeToggle />
 		</section>
 
 		<section>
