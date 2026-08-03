@@ -1,15 +1,39 @@
 ---
 ---
 
-<button
-	type="button"
-	data-font-theme-toggle
-	aria-label="Toggle font theme"
-	class="inline-flex items-center justify-center rounded-full border border-ink px-4 py-2 font-body text-sm text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+<div
+	role="group"
+	aria-label="Font theme"
+	class="border-ink/20 font-body inline-flex items-center rounded-full border p-1 text-sm"
 >
-	Aa
-</button>
+	<button
+		type="button"
+		data-font-theme-option="editorial"
+		aria-pressed="true"
+		class="font-theme-option rounded-full px-3 py-1.5 transition-colors"
+	>
+		For Business
+	</button>
+	<button
+		type="button"
+		data-font-theme-option="comic"
+		aria-pressed="false"
+		class="font-theme-option rounded-full px-3 py-1.5 transition-colors"
+	>
+		For Fun
+	</button>
+</div>
 
 <script>
 	import '../../scripts/font-theme.ts';
 </script>
+
+<style>
+	.font-theme-option {
+		color: var(--color-muted);
+	}
+	.font-theme-option[aria-pressed='true'] {
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+	}
+</style>

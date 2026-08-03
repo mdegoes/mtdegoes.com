@@ -25,9 +25,11 @@ Pages should compose `PageShell`, not `BaseLayout` directly (the exception is `s
 
 ### Font-theme toggle
 
-A button in `TopNav` (via the `FontThemeToggle` molecule) swaps the whole site between two font themes:
-- **editorial** (default) — DM Serif Text headings, Figtree body. Matches the original site's brand.
-- **comic** — Comic Neue throughout, set via `[data-font-theme="comic"]` on `<html>`.
+A segmented control in `TopNav` (via the `FontThemeToggle` molecule) swaps the whole site between two font themes, labeled "For Business" and "For Fun":
+- **editorial** / "For Business" (default) — DM Serif Text headings, Figtree body. Matches the original site's brand.
+- **comic** / "For Fun" — Comic Neue throughout, set via `[data-font-theme="comic"]` on `<html>`.
+
+Each option is its own button (`data-font-theme-option="editorial"|"comic"`) rather than a blind flip-toggle, so clicking sets that theme directly; `aria-pressed` reflects the active option and is kept in sync with the actual theme (including on load, in case it was restored from `localStorage`).
 
 Toggle logic is in `src/scripts/font-theme.ts`. The choice persists via `localStorage` (`font-theme` key), and an inline blocking script at the top of `BaseLayout`'s `<head>` applies the stored theme before first paint to avoid a flash of the wrong font.
 

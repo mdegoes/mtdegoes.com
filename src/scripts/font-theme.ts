@@ -1,8 +1,17 @@
 const STORAGE_KEY = 'font-theme';
 const COMIC_THEME = 'comic';
+const EDITORIAL_THEME = 'editorial';
 
 function currentTheme(): string {
-	return document.documentElement.getAttribute('data-font-theme') ?? 'editorial';
+	return document.documentElement.getAttribute('data-font-theme') === COMIC_THEME
+		? COMIC_THEME
+		: EDITORIAL_THEME;
+}
+
+function updateButtons(theme: string) {
+	document.querySelectorAll<HTMLButtonElement>('[data-font-theme-option]').forEach((button) => {
+		button.setAttribute('aria-pressed', String(button.dataset.fontThemeOption === theme));
+	});
 }
 
 function applyTheme(theme: string) {
@@ -16,11 +25,13 @@ function applyTheme(theme: string) {
 	} catch {
 		// localStorage unavailable (private browsing, etc.) — toggle still works for this page view
 	}
+	updateButtons(theme);
 }
 
-document.querySelectorAll<HTMLButtonElement>('[data-font-theme-toggle]').forEach((button) => {
+document.querySelectorAll<HTMLButtonElement>('[data-font-theme-option]').forEach((button) => {
 	button.addEventListener('click', () => {
-		const next = currentTheme() === COMIC_THEME ? 'editorial' : COMIC_THEME;
-		applyTheme(next);
+		applyTheme(button.dataset.fontThemeOption ?? EDITORIAL_THEME);
 	});
 });
+
+updateButtons(currentTheme());
