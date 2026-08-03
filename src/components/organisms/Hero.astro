@@ -7,21 +7,37 @@
 	>
 	</div>
 	<div class="bg-linear-to-r from-ink/85 to-transparent absolute inset-0"></div>
-	<div class="max-w-content relative">
-		<h1 class="font-heading text-paper text-5xl leading-tight md:text-7xl">Matthew<br />De Goes</h1>
-		<p class="font-body text-paper/90 mt-6 text-xl md:text-2xl">
-			Senior Director of Product Design, VP of Product &amp; Services
-		</p>
-		<div class="font-body text-paper/80 mt-8 max-w-2xl space-y-4 text-lg">
-			<p>
-				Product and design leader focused on improving how organizations build, ship, and scale
-				products.
+	<div class="relative lg:flex lg:items-stretch">
+		<div class="max-w-content lg:shrink-0">
+			<h1 class="font-heading text-paper text-5xl leading-tight md:text-7xl">Matthew<br />De Goes</h1>
+			<p class="font-body text-paper/90 mt-6 text-xl md:text-2xl">
+				Senior Director of Product Design, VP of Product &amp; Services
 			</p>
-			<p>
-				I lead cross-functional initiatives spanning product, design, engineering, research,
-				analytics, and AI adoption to improve delivery quality, operational efficiency, and
-				customer outcomes.
-			</p>
+			<div class="font-body text-paper/80 mt-8 max-w-2xl space-y-4 text-lg">
+				<p>
+					Product and design leader focused on improving how organizations build, ship, and scale
+					products.
+				</p>
+				<p>
+					I lead cross-functional initiatives spanning product, design, engineering, research,
+					analytics, and AI adoption to improve delivery quality, operational efficiency, and
+					customer outcomes.
+				</p>
+			</div>
 		</div>
+		<div class="hero-texture hidden flex-1 lg:block"></div>
 	</div>
 </section>
+
+<style>
+	.hero-texture {
+		background-color: rgba(24, 24, 24, 0.5);
+		background-image: repeating-linear-gradient(
+			45deg,
+			transparent 0,
+			transparent 8px,
+			rgba(212, 175, 55, 0.25) 8px,
+			rgba(212, 175, 55, 0.25) 10px
+		);
+	}
+</style>
