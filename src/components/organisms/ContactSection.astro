@@ -1,13 +1,22 @@
 ---
-import Button from '../atoms/Button.astro';
 ---
 
 <section id="contact" class="px-6 py-24 text-center md:px-12 md:py-32">
 	<div class="mx-auto max-w-2xl">
 		<h2 class="font-heading text-4xl md:text-6xl">Contact Me</h2>
-		<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-			<Button href="mailto:mtdegoes@gmail.com" variant="primary">Email</Button>
-			<Button href="https://www.linkedin.com/in/mtdegoes" variant="secondary">LinkedIn</Button>
+		<div class="mt-10 flex flex-col items-center justify-center gap-8 sm:flex-row sm:gap-16">
+			<div>
+				<p class="font-body text-muted text-sm">Email</p>
+				<a href="mailto:mtdegoes@gmail.com" class="font-body text-accent hover:underline"
+					>mtdegoes@gmail.com</a
+				>
+			</div>
+			<div>
+				<p class="font-body text-muted text-sm">LinkedIn</p>
+				<a href="https://www.linkedin.com/in/mtdegoes" class="font-body text-accent hover:underline"
+					>www.linkedin.com/in/mtdegoes</a
+				>
+			</div>
 		</div>
 	</div>
 </section>
