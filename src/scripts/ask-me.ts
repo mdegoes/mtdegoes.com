@@ -1,10 +1,11 @@
+import { buttonClass } from '../lib/button-variants';
+
 interface AskMeQA {
 	question: string;
 	answer: string;
 }
 
-const CHIP_CLASS =
-	'border-accent/40 bg-accent/15 text-paper hover:bg-accent/25 font-body inline-flex items-center rounded-full border px-4 py-2 text-sm transition-colors';
+const CHIP_CLASS = buttonClass('chip');
 const INITIAL_COUNT = 5;
 const TYPE_INTERVAL_MS = 18;
 
