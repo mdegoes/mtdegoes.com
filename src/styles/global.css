@@ -15,3 +15,11 @@ body {
 	color: var(--color-ink);
 	font-family: var(--font-body);
 }
+
+dialog[data-portfolio-dialog] {
+	border: none;
+}
+
+dialog[data-portfolio-dialog]::backdrop {
+	background-color: rgb(0 0 0 / 60%);
+}

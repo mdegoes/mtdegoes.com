@@ -1,0 +1,62 @@
+---
+import Button from '../atoms/Button.astro';
+import PortfolioCard from '../molecules/PortfolioCard.astro';
+import { portfolioItems } from '../../data/portfolioItems';
+---
+
+<section id="portfolio" class="bg-paper px-6 py-20 md:px-12">
+	<div class="max-w-content">
+		<h2 class="font-heading text-3xl md:text-4xl">Portfolio</h2>
+		<p class="font-body text-muted mt-4 text-lg">
+			Each has a story — some are mine, most are my teams'.
+		</p>
+
+		<div class="mt-8 flex flex-wrap gap-3" role="group" aria-label="Filter portfolio">
+			<Button variant="chipOutline" data-filter="all" aria-pressed="true">All</Button>
+			<Button variant="chipOutline" data-filter="project" aria-pressed="false">Projects</Button>
+			<Button variant="chipOutline" data-filter="resource" aria-pressed="false">Playbook</Button>
+		</div>
+
+		<div id="portfolio-grid" class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+			{portfolioItems.map((item) => <PortfolioCard item={item} />)}
+		</div>
+	</div>
+
+	<dialog
+		data-portfolio-dialog
+		aria-label="Portfolio item preview"
+		class="bg-paper w-full max-w-2xl rounded-lg p-0"
+	>
+		<div class="relative">
+			<button
+				type="button"
+				data-portfolio-close
+				aria-label="Close"
+				class="bg-ink/70 text-paper hover:bg-ink absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full text-lg transition-colors"
+			>
+				&times;
+			</button>
+			<img data-portfolio-dialog-image src="" alt="" class="max-h-[70vh] w-full object-contain" />
+			<div class="p-6">
+				<p data-portfolio-dialog-company class="font-body text-muted text-xs tracking-wide uppercase"></p>
+				<h3 data-portfolio-dialog-title class="font-heading mt-1 text-2xl"></h3>
+				<p data-portfolio-dialog-story class="font-body text-muted mt-3"></p>
+			</div>
+		</div>
+	</dialog>
+
+	<script type="application/json" id="portfolio-data" is:inline set:html={JSON.stringify(portfolioItems)} />
+</section>
+
+<script>
+	import '../../scripts/portfolio-filter.ts';
+	import '../../scripts/portfolio-lightbox.ts';
+</script>
+
+<style>
+	[data-filter][aria-pressed='true'] {
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+		border-color: transparent;
+	}
+</style>
