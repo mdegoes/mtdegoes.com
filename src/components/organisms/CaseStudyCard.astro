@@ -16,7 +16,7 @@ const { title, takeaway } = Astro.props;
 	<div class="font-body space-y-4">
 		<slot name="body" />
 	</div>
-	<div class="grid gap-4 sm:grid-cols-2">
+	<div class="flex flex-col gap-4">
 		<slot name="stats" />
 	</div>
 </article>
