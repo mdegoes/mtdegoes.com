@@ -1,5 +1,5 @@
 export const buttonBase =
-	'inline-flex items-center rounded-full font-body no-underline transition-colors';
+	'inline-flex items-center rounded-full font-body no-underline transition-colors cursor-pointer';
 
 export const buttonVariants = {
 	primary: 'justify-center bg-ink text-paper hover:bg-accent px-6 py-3 text-base',

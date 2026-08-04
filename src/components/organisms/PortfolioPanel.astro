@@ -1,0 +1,46 @@
+---
+import PanelMinimizeButton from '../atoms/PanelMinimizeButton.astro';
+import PortfolioCard from '../molecules/PortfolioCard.astro';
+import { portfolioItems } from '../../data/portfolioItems';
+---
+
+<aside
+	id="portfolio-panel"
+	data-panel
+	inert
+	aria-hidden="true"
+	aria-label="Portfolio"
+	class="bg-paper fixed inset-y-0 left-0 z-[45] flex flex-col"
+>
+	<div class="absolute top-[calc(var(--header-height)+1rem)] right-6 z-10">
+		<PanelMinimizeButton />
+	</div>
+
+	<div class="h-full overflow-y-auto px-6 pt-[calc(var(--header-height)+2rem)] pb-12 md:px-12">
+		<h2 class="font-heading text-3xl md:text-4xl">Portfolio</h2>
+		<p class="font-body text-muted mt-4 text-lg">
+			Each has a story — some are mine, most are my teams'.
+		</p>
+
+		<div id="portfolio-grid" class="mt-10 flex flex-wrap gap-4">
+			{portfolioItems.map((item) => <PortfolioCard item={item} />)}
+		</div>
+	</div>
+</aside>
+
+<script>
+	import '../../scripts/portfolio-shuffle.ts';
+	import '../../scripts/side-panel.ts';
+</script>
+
+<style>
+	[data-panel] {
+		width: min(100vw, calc(3rem + var(--container-content) + 60px));
+		transform: translateX(-100%);
+		transition: transform 300ms ease-out;
+	}
+
+	[data-panel].is-open {
+		transform: translateX(0);
+	}
+</style>

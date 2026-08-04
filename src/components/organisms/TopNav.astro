@@ -1,20 +1,42 @@
 ---
 import Logo from '../atoms/Logo.astro';
+import NavButton from '../atoms/NavButton.astro';
+import HamburgerButton from '../atoms/HamburgerButton.astro';
 import NavLinkList from '../molecules/NavLinkList.astro';
 import FontThemeToggle from '../molecules/FontThemeToggle.astro';
+import MobileMenuPanel from '../molecules/MobileMenuPanel.astro';
 
 const navItems = [
 	{ href: '/#about', label: 'About' },
 	{ href: '/#work', label: 'Work' },
-	{ href: '/#portfolio', label: 'Portfolio' },
 	{ href: '/#contact', label: 'Contact' },
 ];
 ---
 
-<header class="bg-paper fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 px-6 py-4 md:px-12">
+<header
+	class="bg-paper fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 px-6 py-4 md:px-12"
+>
 	<Logo />
-	<div class="flex items-center gap-6">
+	<div class="flex items-center gap-3 sm:gap-6">
 		<NavLinkList items={navItems} class="hidden sm:flex" />
+		<NavButton
+			data-panel-trigger
+			aria-expanded="false"
+			aria-controls="portfolio-panel"
+			class="hidden sm:inline"
+		>
+			Portfolio
+		</NavButton>
+		<NavButton
+			data-panel-trigger
+			aria-expanded="false"
+			aria-controls="body-of-work-panel"
+			class="hidden sm:inline"
+		>
+			Projects
+		</NavButton>
 		<FontThemeToggle />
+		<HamburgerButton aria-controls="mobile-menu" />
 	</div>
+	<MobileMenuPanel navItems={navItems} />
 </header>

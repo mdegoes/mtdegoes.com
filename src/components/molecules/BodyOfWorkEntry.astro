@@ -1,0 +1,42 @@
+---
+import { categorySlug, type BodyOfWorkEntry as BodyOfWorkEntryData } from '../../data/bodyOfWork';
+
+interface Props {
+	entry: BodyOfWorkEntryData;
+}
+
+const { entry } = Astro.props;
+
+const categorySlugs = entry.categories.map(categorySlug).join(' ');
+---
+
+<article
+	class="border-surface-300 flex flex-col gap-2 border-b py-5 last:border-b-0"
+	data-body-of-work-entry
+	data-categories={categorySlugs}
+>
+	<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+		<h3 class="font-heading text-lg">{entry.title}</h3>
+		<div class="flex flex-wrap gap-1.5">
+			{
+				entry.categories.map((category) => (
+					<span class="bg-surface-200 text-muted font-body rounded-full px-2.5 py-0.5 text-xs">
+						{category}
+					</span>
+				))
+			}
+		</div>
+	</div>
+	<p class="font-body text-muted text-sm">{entry.description}</p>
+	{
+		entry.technologies.length > 0 && (
+			<div class="flex flex-wrap gap-1.5">
+				{entry.technologies.map((tech) => (
+					<span class="border-surface-300 text-muted font-body rounded border px-2 py-0.5 text-xs">
+						{tech}
+					</span>
+				))}
+			</div>
+		)
+	}
+</article>

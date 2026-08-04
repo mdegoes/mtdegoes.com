@@ -1,0 +1,53 @@
+---
+interface Props {
+	'aria-controls': string;
+}
+
+const rest = Astro.props;
+---
+
+<button
+	type="button"
+	data-panel-trigger
+	aria-expanded="false"
+	aria-label="Menu"
+	class="hamburger-button text-ink hover:text-accent flex h-10 w-10 cursor-pointer items-center justify-center sm:hidden"
+	{...rest}
+>
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.75"
+		class="icon-open h-6 w-6"
+		aria-hidden="true"
+	>
+		<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+	</svg>
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.75"
+		class="icon-close h-6 w-6"
+		aria-hidden="true"
+	>
+		<path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" stroke-linejoin="round"></path>
+	</svg>
+</button>
+
+<style>
+	.icon-close {
+		display: none;
+	}
+
+	.hamburger-button[aria-expanded='true'] .icon-open {
+		display: none;
+	}
+
+	.hamburger-button[aria-expanded='true'] .icon-close {
+		display: block;
+	}
+</style>

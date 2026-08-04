@@ -1,0 +1,17 @@
+---
+interface Props {
+	class?: string;
+	[key: `data-${string}`]: string | number | boolean | undefined;
+	[key: `aria-${string}`]: string | undefined;
+}
+
+const { class: className = '', ...rest } = Astro.props;
+---
+
+<button
+	type="button"
+	class={`font-body text-base text-ink hover:text-accent cursor-pointer bg-transparent text-left ${className}`}
+	{...rest}
+>
+	<slot />
+</button>

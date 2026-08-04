@@ -1,0 +1,104 @@
+---
+import Button from '../atoms/Button.astro';
+import PanelMinimizeButton from '../atoms/PanelMinimizeButton.astro';
+import BodyOfWorkEntry from '../molecules/BodyOfWorkEntry.astro';
+import { bodyOfWork, bodyOfWorkCategories, categorySlug } from '../../data/bodyOfWork';
+---
+
+<aside
+	id="body-of-work-panel"
+	data-panel
+	inert
+	aria-hidden="true"
+	aria-label="1 Role, 3 Years, Tracked"
+	class="bg-paper fixed inset-y-0 left-0 z-[45] flex flex-col"
+>
+	<div class="absolute top-[calc(var(--header-height)+1rem)] right-6 z-10">
+		<PanelMinimizeButton />
+	</div>
+
+	<div class="h-full overflow-y-auto px-6 pt-[calc(var(--header-height)+2rem)] pb-12 md:px-12">
+		<h2 class="font-heading text-3xl md:text-4xl">1 Role, 3 Years, Tracked</h2>
+		<p class="font-body text-muted mt-4 text-lg">
+			Over three years in one role, I made a habit of logging every project as it wrapped — a way
+			to stay honest about impact, not just busy. Below is a distilled sample of that record:
+			{bodyOfWork.length} things I shipped, built, or led, filterable by the kind of work each one
+			represents.
+		</p>
+
+		<div class="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="Filter by category">
+			{
+				bodyOfWorkCategories.map((category) => (
+					<Button
+						variant="chipOutline"
+						data-category-filter
+						data-category={categorySlug(category.name)}
+						aria-pressed="false"
+					>
+						{category.name} · {category.count}
+					</Button>
+				))
+			}
+		</div>
+
+		<p data-result-count class="font-body text-muted mt-6 text-sm">
+			{bodyOfWork.length} results
+		</p>
+
+		<div
+			class="body-of-work-scroll bg-surface-100 border-surface-300 mt-3 max-h-[36rem] overflow-y-auto rounded-lg border px-6"
+		>
+			{bodyOfWork.map((entry) => <BodyOfWorkEntry entry={entry} />)}
+			<p data-no-results class="font-body text-muted hidden py-10 text-center">
+				Nothing matches those filters — try clearing a category.
+			</p>
+		</div>
+	</div>
+</aside>
+
+<script>
+	import '../../scripts/body-of-work.ts';
+	import '../../scripts/side-panel.ts';
+</script>
+
+<style>
+	[data-panel] {
+		width: min(100vw, calc(3rem + var(--container-content) + 60px));
+		transform: translateX(-100%);
+		transition: transform 300ms ease-out;
+	}
+
+	[data-panel].is-open {
+		transform: translateX(0);
+	}
+
+	[data-category-filter][aria-pressed='true'] {
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+		border-color: transparent;
+	}
+
+	.body-of-work-scroll {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-ink) var(--color-surface-100);
+	}
+
+	.body-of-work-scroll::-webkit-scrollbar {
+		width: 10px;
+	}
+
+	.body-of-work-scroll::-webkit-scrollbar-track {
+		background: var(--color-surface-100);
+		border-radius: 0.5rem;
+	}
+
+	.body-of-work-scroll::-webkit-scrollbar-thumb {
+		background-color: var(--color-ink);
+		border: 2px solid var(--color-surface-100);
+		border-radius: 999px;
+	}
+
+	.body-of-work-scroll::-webkit-scrollbar-thumb:hover {
+		background-color: var(--color-accent);
+	}
+</style>

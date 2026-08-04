@@ -1,0 +1,48 @@
+---
+import NavLink from '../atoms/NavLink.astro';
+import NavButton from '../atoms/NavButton.astro';
+
+interface NavItem {
+	href: string;
+	label: string;
+}
+
+interface Props {
+	navItems: NavItem[];
+}
+
+const { navItems } = Astro.props;
+---
+
+<div
+	id="mobile-menu"
+	data-panel
+	inert
+	aria-hidden="true"
+	class="bg-paper border-ink/10 absolute inset-x-0 top-full flex flex-col gap-4 border-t px-6 py-6 sm:hidden"
+>
+	<nav class="flex flex-col gap-4">
+		{navItems.map((item) => <NavLink href={item.href}>{item.label}</NavLink>)}
+	</nav>
+	<div class="border-ink/10 flex flex-col gap-4 border-t pt-4">
+		<NavButton data-panel-trigger aria-expanded="false" aria-controls="portfolio-panel">Portfolio</NavButton>
+		<NavButton data-panel-trigger aria-expanded="false" aria-controls="body-of-work-panel">Projects</NavButton>
+	</div>
+</div>
+
+<style>
+	[data-panel] {
+		opacity: 0;
+		transform: translateY(-0.5rem);
+		pointer-events: none;
+		transition:
+			opacity 200ms ease-out,
+			transform 200ms ease-out;
+	}
+
+	[data-panel].is-open {
+		opacity: 1;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+</style>

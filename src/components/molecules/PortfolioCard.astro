@@ -9,30 +9,21 @@ const { item } = Astro.props;
 ---
 
 <article
-	class="bg-paper border-surface-300 group flex flex-col overflow-hidden rounded-lg border"
+	tabindex="0"
 	data-portfolio-card
-	data-category={item.category}
+	class="group focus:outline-none relative aspect-[16/10] w-72 max-w-full overflow-hidden rounded-lg"
 >
-	<button
-		type="button"
-		data-portfolio-trigger
-		data-slug={item.slug}
-		class="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden"
+	<img
+		src={item.image}
+		alt={item.alt}
+		loading="lazy"
+		class="h-full w-full object-cover object-bottom transition-transform duration-300 group-hover:scale-105"
+	/>
+	<div
+		class="from-ink/90 absolute inset-0 flex flex-col justify-end bg-gradient-to-t to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
 	>
-		<img
-			src={item.image}
-			alt={item.alt}
-			loading="lazy"
-			class="h-full w-full object-cover object-bottom transition-transform duration-300 group-hover:scale-105"
-		/>
-		<span
-			class="from-ink/90 group-hover:translate-y-0 group-focus-within:translate-y-0 absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t to-transparent p-4 pt-10 text-left transition-transform duration-300"
-		>
-			<span class="font-body text-paper text-sm">{item.story}</span>
-		</span>
-	</button>
-	<div class="flex flex-col gap-1 p-5">
-		<p class="font-body text-muted text-xs tracking-wide uppercase">{item.company}</p>
-		<h3 class="font-heading text-lg">{item.title}</h3>
+		<p class="font-body text-paper/70 text-xs tracking-wide uppercase">{item.company}</p>
+		<h3 class="font-heading text-paper text-lg">{item.title}</h3>
+		<p class="font-body text-paper/90 mt-1 text-sm">{item.story}</p>
 	</div>
 </article>
