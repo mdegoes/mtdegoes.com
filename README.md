@@ -2,7 +2,7 @@
 
 Matthew De Goes' personal portfolio site — a static rebuild replacing the previous Figma Sites-built version.
 
-**Live site:** [mtdegoes.com](https://mtdegoes.com)
+**Live site:** [www.mtdegoes.com](https://www.mtdegoes.com)
 
 ## Stack
 
@@ -70,7 +70,19 @@ public/
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main` (via `withastro/action` + `actions/deploy-pages`). `public/CNAME` holds the custom domain (`www.mtdegoes.com`); GitHub repo Settings → Pages has source set to "GitHub Actions" with the custom domain configured. The apex domain (`mtdegoes.com`) has A/AAAA records pointing at GitHub Pages too, so GitHub auto-redirects it to `www`.
+Hosted on GitHub Pages, deployed from the [`mdegoes/mtdegoes.com`](https://github.com/mdegoes/mtdegoes.com) repo.
+
+- `.github/workflows/deploy.yml` builds and deploys on every push to `main` (via `withastro/action` + `actions/deploy-pages`). Repo Settings → Pages has source set to "GitHub Actions".
+- `public/CNAME` holds the custom domain (`www.mtdegoes.com`) — this is the canonical domain configured in Pages settings.
+- The apex domain (`mtdegoes.com`) also resolves to GitHub Pages (see DNS below), so GitHub auto-redirects apex → `www`.
+- GitHub issues/manages the HTTPS certificate for the custom domain automatically once DNS resolves correctly; this can take a while (up to ~24h) after DNS changes, and can be nudged along by clearing and re-setting the custom domain (`gh api -X PUT repos/mdegoes/mtdegoes.com/pages -f cname=''` then again with the real value) if it seems stuck.
+
+**DNS** (registrar: GoDaddy, nameservers `ns71/72.domaincontrol.com`) — replaced records that previously pointed `www` at a Figma Sites-hosted version of this site:
+
+| Type | Name | Value |
+|---|---|---|
+| CNAME | `www` | `mdegoes.github.io` |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
 
 ## Working in this repo
 
