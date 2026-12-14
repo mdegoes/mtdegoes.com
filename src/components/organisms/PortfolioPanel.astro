@@ -18,11 +18,8 @@ import { portfolioItems } from '../../data/portfolioItems';
 
 	<div class="h-full overflow-y-auto px-6 pt-[calc(var(--header-height)+2rem)] pb-12 md:px-12">
 		<h2 class="font-heading text-3xl md:text-4xl">Portfolio</h2>
-		<p class="font-body text-muted mt-4 text-lg">
-			Each has a story — some are mine, most are my teams'.
-		</p>
 
-		<div id="portfolio-grid" class="mt-10 flex flex-wrap gap-4">
+		<div id="portfolio-grid" class="mt-8 flex flex-wrap gap-4">
 			{portfolioItems.map((item) => <PortfolioCard item={item} />)}
 		</div>
 	</div>
@@ -30,6 +27,7 @@ import { portfolioItems } from '../../data/portfolioItems';
 
 <script>
 	import '../../scripts/portfolio-shuffle.ts';
+	import '../../scripts/portfolio-expand.ts';
 	import '../../scripts/side-panel.ts';
 </script>
 

@@ -60,7 +60,7 @@ public/
 
 - **Hero, metrics bar, statement, About** — the main scrolling narrative of the homepage.
 - **Case studies** — a few in-depth write-ups of past work.
-- **Portfolio** — a slide-in side panel (opened from the nav) showing a randomized, varied-size image collage of past projects and process artifacts; order and sizing reshuffle on every page load, with details revealed on hover/focus.
+- **Portfolio** — a slide-in side panel (opened from the nav) showing a randomized, varied-size image collage of past projects and process artifacts; order and sizing reshuffle on every page load, packed into rows that always span the full width, with decorative light-grey filler blocks taking up any leftover space (and occasionally sitting between tiles) for a more abstract, grid-like layout, and details revealed on hover/focus. Clicking a tile (`src/scripts/portfolio-expand.ts`) fades everything else out in place and grows that image to fill the grid's visible area with its caption; click or Escape shrinks it back.
 - **"1 Role, 3 Years, Tracked"** — a second slide-in panel with a filterable log of ~100 individual projects/accomplishments from one role, browsable by category.
 - **Ask Me Some Questions** — a lightweight interactive Q&A widget.
 - **Testimonials & Contact**.

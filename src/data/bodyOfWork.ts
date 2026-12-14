@@ -85,9 +85,16 @@ export const bodyOfWork: BodyOfWorkEntry[] = [
 	{
 		slug: "directed-conversational-ai-peek-assistant-concept-exploration",
 		title: "Directed Conversational AI ('Peek Assistant') Concept Exploration",
-		categories: ["Product Strategy & Roadmapping", "User Research & Insights"],
+		categories: ["Product Strategy & Roadmapping", "User Research & Insights", "AI Leadership"],
 		description: "Led early UX exploration into a conversational AI assistant concept, defining candidate use cases such as availability lookups and proactive customer follow-up.",
 		technologies: ["ChatGPT"],
+	},
+	{
+		slug: "led-ai-copilot-product-strategy-launch",
+		title: "Led AI Copilot Product Strategy & Launch",
+		categories: ["Product Strategy & Roadmapping", "Product Launches & Feature Delivery", "AI Leadership"],
+		description: "Led Peek's company-wide AI initiative from research through launch with the CEO and CPO: onsite operator observation and interviews, product vision, and prioritizing the first LLM capabilities. The resulting in-platform AI Copilot reached 50%+ adoption among top-tier B2B clients and contributed to higher retention.",
+		technologies: [],
 	},
 	{
 		slug: "founded-directed-the-odyssey-design-system",
@@ -484,7 +491,7 @@ export const bodyOfWork: BodyOfWorkEntry[] = [
 	{
 		slug: "directed-post-launch-feedback-synthesis-for-an-ai-feature-pilot",
 		title: "Directed Post-Launch Feedback Synthesis for an AI Feature Pilot",
-		categories: ["User Research & Insights", "Product Launches & Feature Delivery"],
+		categories: ["User Research & Insights", "Product Launches & Feature Delivery", "AI Leadership"],
 		description: "Directed post-launch customer-feedback synthesis for an early AI feature pilot, including score analysis and a leadership debrief on lessons learned.",
 		technologies: ["ChatGPT"],
 	},
@@ -533,7 +540,7 @@ export const bodyOfWork: BodyOfWorkEntry[] = [
 	{
 		slug: "directed-ai-tooling-exploration-for-content-production",
 		title: "Directed AI-Tooling Exploration for Content Production",
-		categories: ["Data & Analytics Strategy", "Executive Communication"],
+		categories: ["Data & Analytics Strategy", "Executive Communication", "AI Leadership"],
 		description: "Directed early experimentation with AI-assisted video and presentation tools, sharing learnings company-wide to accelerate executive content creation.",
 		technologies: ["Beautiful.AI"],
 	},
@@ -706,6 +713,27 @@ export const bodyOfWork: BodyOfWorkEntry[] = [
 		technologies: ["Stripe"],
 	},
 	{
+		slug: "directed-ai-review-insights-for-operators",
+		title: "Directed AI Review Insights for Operators",
+		categories: ["Product Launches & Feature Delivery", "User Research & Insights", "AI Leadership"],
+		description: "Directed design of Insights & Reviews, a Copilot capability that summarizes themes across thousands of customer reviews so operators know what to fix first. It was the strongest early use case, especially for large multi-location operators.",
+		technologies: [],
+	},
+	{
+		slug: "directed-ai-daily-operational-summaries",
+		title: "Directed AI Daily Operational Summaries",
+		categories: ["Product Launches & Feature Delivery", "AI Leadership"],
+		description: "Directed design of AI-generated daily summaries that help managers prepare for complex or unusual day-of-tour needs, one of the Copilot's two strongest early use cases.",
+		technologies: [],
+	},
+	{
+		slug: "directed-magic-marketer-ai-marketing-tools",
+		title: "Directed Magic Marketer AI Marketing Tools",
+		categories: ["Product Launches & Feature Delivery", "AI Leadership"],
+		description: "Helped bring AI-assisted marketing and business tools into the platform, from generated blog posts to smart scheduling recommendations.",
+		technologies: [],
+	},
+	{
 		slug: "directed-partner-onboarding-guide-template-redesign",
 		title: "Directed Partner Onboarding Guide & Template Redesign",
 		categories: ["Onboarding Programs", "Cross-Functional Leadership"],
@@ -736,7 +764,7 @@ export const bodyOfWork: BodyOfWorkEntry[] = [
 	{
 		slug: "directed-an-ai-literacy-learning-track-for-the-design-team",
 		title: "Directed an AI-Literacy Learning Track for the Design Team",
-		categories: ["Talent Development & Career Frameworks", "Data & Analytics Strategy"],
+		categories: ["Talent Development & Career Frameworks", "Data & Analytics Strategy", "AI Leadership"],
 		description: "Directed enrollment in an AI-for-designers learning track to build the team's AI literacy ahead of AI-related feature initiatives.",
 		technologies: [],
 	},
@@ -756,69 +784,32 @@ export const bodyOfWork: BodyOfWorkEntry[] = [
 	},
 ];
 
-export const bodyOfWorkCategories: BodyOfWorkCategory[] = [
-	{
-		name: "Process Design & Operations",
-		count: 24,
-	},
-	{
-		name: "Design Systems",
-		count: 20,
-	},
-	{
-		name: "User Research & Insights",
-		count: 19,
-	},
-	{
-		name: "Cross-Functional Leadership",
-		count: 18,
-	},
-	{
-		name: "Product Strategy & Roadmapping",
-		count: 16,
-	},
-	{
-		name: "Data & Analytics Strategy",
-		count: 16,
-	},
-	{
-		name: "Product Launches & Feature Delivery",
-		count: 13,
-	},
-	{
-		name: "Executive Communication",
-		count: 12,
-	},
-	{
-		name: "Team Management & Coaching",
-		count: 10,
-	},
-	{
-		name: "Talent Development & Career Frameworks",
-		count: 8,
-	},
-	{
-		name: "Hiring & Recruiting",
-		count: 6,
-	},
-	{
-		name: "Compensation & Performance Management",
-		count: 6,
-	},
-	{
-		name: "Onboarding Programs",
-		count: 5,
-	},
-	{
-		name: "Team Culture & Engagement",
-		count: 5,
-	},
-	{
-		name: "Vendor & Budget Management",
-		count: 5,
-	},
-	{
-		name: "Design Critique & Quality Assurance",
-		count: 3,
-	},
+// Every category shown as a filter. Counts are derived from `bodyOfWork` so they
+// can't drift as entries are added or re-tagged; filters are listed most-used
+// first (ties keep the order below).
+const categoryNames = [
+	"Process Design & Operations",
+	"Design Systems",
+	"User Research & Insights",
+	"Cross-Functional Leadership",
+	"Product Strategy & Roadmapping",
+	"Data & Analytics Strategy",
+	"Product Launches & Feature Delivery",
+	"Executive Communication",
+	"Team Management & Coaching",
+	"Talent Development & Career Frameworks",
+	"Hiring & Recruiting",
+	"Compensation & Performance Management",
+	"AI Leadership",
+	"Onboarding Programs",
+	"Team Culture & Engagement",
+	"Vendor & Budget Management",
+	"Design Critique & Quality Assurance",
 ];
+
+export const bodyOfWorkCategories: BodyOfWorkCategory[] = categoryNames
+	.map((name) => ({
+		name,
+		count: bodyOfWork.filter((entry) => entry.categories.includes(name)).length,
+	}))
+	.sort((a, b) => b.count - a.count);
