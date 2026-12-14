@@ -11,7 +11,10 @@ const { item } = Astro.props;
 <article
 	tabindex="0"
 	data-portfolio-card
-	class="group focus:outline-none relative aspect-[16/10] w-72 max-w-full overflow-hidden rounded-lg"
+	role="button"
+	aria-haspopup="dialog"
+	aria-label={`${item.title}: view larger`}
+	class="group focus:outline-none relative aspect-[16/10] w-72 max-w-full cursor-zoom-in overflow-hidden rounded-lg"
 >
 	<img
 		src={item.image}
